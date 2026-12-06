@@ -1,1 +1,439 @@
-test
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn DevOps from fundamentals to production. Explore Linux, Docker, Kubernetes, CI/CD, Terraform, AWS and Azure.">
+<title>DevOps Academy | Learn. Build. Deploy.</title>
+
+<style>
+:root {
+    --bg: #080f1e;
+    --surface: #111c30;
+    --surface2: #172640;
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --accent: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #9aabc1;
+    --border: rgba(148,163,184,.17);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,15,30,.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.hero {
+    min-height: 590px;
+    padding: 110px 8% 90px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+    background:
+      radial-gradient(ellipse at 85% 30%, rgba(56,189,248,.13), transparent 40%),
+      radial-gradient(ellipse at 10% 90%, rgba(129,140,248,.12), transparent 35%);
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #071321;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #7dd3fc;
+    transform: translateY(-3px);
+}
+
+.terminal {
+    background: #050b15;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+    transform: rotate(1deg);
+}
+
+.terminal-head {
+    background: #172337;
+    padding: 13px 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dots { color: #fb7185; letter-spacing: 5px; }
+
+.terminal-body {
+    padding: 25px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 2.2;
+    color: #a7f3d0;
+}
+
+.terminal-body .blue { color: var(--primary); }
+.terminal-body .yellow { color: var(--accent); }
+
+section { padding: 85px 8%; }
+
+.section-heading { margin-bottom: 40px; }
+
+.section-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.section-heading p { color: var(--muted); }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 26px;
+    border-radius: 13px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    background: var(--surface2);
+}
+
+.card-icon { font-size: 32px; margin-bottom: 17px; }
+
+.card h3 { font-size: 19px; margin-bottom: 9px; }
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 17px;
+}
+
+.path {
+    background: linear-gradient(120deg, #142b48, #182344);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+}
+
+.path h2 { margin-bottom: 25px; }
+
+.path-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.path-item {
+    background: rgba(255,255,255,.05);
+    padding: 18px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.path-item strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.resources { background: #0c1628; }
+
+.resource-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.resource-list a {
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.resource-list a:hover {
+    background: var(--surface2);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .hero { grid-template-columns: 1fr; padding-top: 75px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .path-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 550px) {
+    nav { padding: 0 5%; }
+    .nav-links { gap: 12px; font-size: 12px; }
+    .hero, section { padding-left: 5%; padding-right: 5%; }
+    .grid { grid-template-columns: 1fr; }
+    .path-list { grid-template-columns: 1fr; }
+    h1 { letter-spacing: -2px; }
+    footer { padding: 25px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" class="logo">DEVOPS<span>ACADEMY</span></a>
+    <div class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#resources">Resources</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div>
+        <div class="eyebrow">Your journey starts here</div>
+        <h1>Master DevOps.<br><span>Build the Future.</span></h1>
+        <p>
+            From your first Linux command to deploying scalable cloud
+            infrastructure. Learn the tools, master the workflows, and
+            build real-world engineering skills. Thank you Lahore.
+        </p>
+        <a href="#courses" class="btn">Explore Learning Paths →</a>
+    </div>
+
+    <div class="terminal">
+        <div class="terminal-head">
+            <span class="dots">● ● ●</span> &nbsp; devops@academy: ~
+        </div>
+        <div class="terminal-body">
+            <div><span class="blue">$</span> docker build -t myapp .</div>
+            <div>Successfully built image</div>
+            <div><span class="blue">$</span> kubectl apply -f deployment.yaml</div>
+            <div>deployment.apps/myapp created</div>
+            <div><span class="blue">$</span> terraform apply</div>
+            <div class="yellow">Apply complete! Infrastructure ready.</div>
+            <div><span class="blue">$</span> <span id="cursor">_</span></div>
+        </div>
+    </div>
+</header>
+
+<section id="courses">
+    <div class="section-heading">
+        <div class="eyebrow">Learn by doing</div>
+        <h2>Explore DevOps Technologies</h2>
+        <p>Build your technical foundation with industry-standard tools.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">🐧</div>
+            <h3>Linux & Networking</h3>
+            <p>Master Linux administration, shell scripting, SSH, DNS, networking and server management.</p>
+            <a href="https://ubuntu.com/tutorials" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔀</div>
+            <h3>Git & GitHub</h3>
+            <p>Learn version control, branching strategies, pull requests and collaborative development.</p>
+            <a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerize applications, write Dockerfiles, manage images and orchestrate containers.</p>
+            <a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☸️</div>
+            <h3>Kubernetes</h3>
+            <p>Deploy containerized workloads, manage pods, services, deployments and clusters.</p>
+            <a href="https://kubernetes.io/docs/tutorials/" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>CI/CD Pipelines</h3>
+            <p>Automate build, testing and deployment workflows using GitHub Actions and Jenkins.</p>
+            <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏗️</div>
+            <h3>Terraform & IaC</h3>
+            <p>Provision repeatable cloud infrastructure using Infrastructure as Code principles.</p>
+            <a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">☁️</div>
+            <h3>Amazon AWS</h3>
+            <p>Explore EC2, S3, VPC, IAM, ECS, EKS and cloud infrastructure architecture.</p>
+            <a href="https://aws.amazon.com/getting-started/" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔷</div>
+            <h3>Microsoft Azure</h3>
+            <p>Learn Azure compute, networking, App Services, AKS, DevOps and cloud security.</p>
+            <a href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Monitoring & Observability</h3>
+            <p>Monitor infrastructure and applications with Prometheus, Grafana and OpenTelemetry.</p>
+            <a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener">Start Learning →</a>
+        </div>
+    </div>
+</section>
+
+<section id="roadmap">
+    <div class="path">
+        <div class="eyebrow">Your learning journey</div>
+        <h2>DevOps Engineer Roadmap</h2>
+        <div class="path-list">
+            <div class="path-item"><strong>01 / Foundation</strong>Linux, Networking, Git</div>
+            <div class="path-item"><strong>02 / Containers</strong>Docker, Compose</div>
+            <div class="path-item"><strong>03 / Automation</strong>CI/CD, Jenkins</div>
+            <div class="path-item"><strong>04 / Orchestration</strong>Kubernetes, Helm</div>
+            <div class="path-item"><strong>05 / Cloud</strong>AWS, Azure</div>
+            <div class="path-item"><strong>06 / Infrastructure</strong>Terraform, Ansible</div>
+            <div class="path-item"><strong>07 / Observability</strong>Prometheus, Grafana</div>
+            <div class="path-item"><strong>08 / Production</strong>Security, Scaling, SRE</div>
+        </div>
+    </div>
+</section>
+
+<section id="resources" class="resources">
+    <div class="section-heading">
+        <div class="eyebrow">Keep growing</div>
+        <h2>Official Learning Resources</h2>
+        <p>Learn directly from the documentation and engineering communities.</p>
+    </div>
+
+    <div class="resource-list">
+        <a href="https://roadmap.sh/devops" target="_blank" rel="noopener">DevOps Roadmap ↗</a>
+        <a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker Docs ↗</a>
+        <a href="https://kubernetes.io/docs/" target="_blank" rel="noopener">Kubernetes Docs ↗</a>
+        <a href="https://developer.hashicorp.com/" target="_blank" rel="noopener">HashiCorp ↗</a>
+        <a href="https://learn.microsoft.com/" target="_blank" rel="noopener">Microsoft Learn ↗</a>
+        <a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener">AWS Documentation ↗</a>
+    </div>
+</section>
+
+<footer>
+    <div>© 2026 DevOps Academy. Learn. Build. Deploy.</div>
+    <div>Powered by Nginx & Linux</div>
+</footer>
+
+<script>
+const cursor = document.getElementById("cursor");
+setInterval(() => {
+    cursor.style.opacity = cursor.style.opacity === "0" ? "1" : "0";
+}, 600);
+</script>
+
+</body>
+</html>
